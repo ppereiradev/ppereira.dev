@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { links, professionalProjects, openSourceProjects } from "../data/profile";
+---
+
+<Base title="Projects" description="Professional, research and open-source projects by Paulo Pereira.">
+  <span class="eyebrow">$ ls ~/projects</span>
+  <h1 class="page-title">Projects</h1>
+  <p class="lead">
+    Platforms I help build at work, plus research tools and side projects. More on
+    <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+  </p>
+
+  <section class="section">
+    <h2 class="section-title">Professional & research</h2>
+    <div class="grid grid-3">
+      {
+        professionalProjects.map((p) => (
+          <article class="card project">
+            {p.status && <div class="period">{p.status}</div>}
+            <h3>{p.name}</h3>
+            <p class="role-desc">{p.description}</p>
+            <ul class="tags">
+              {p.tags.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Open source</h2>
+    <div class="grid grid-3">
+      {
+        openSourceProjects.map((p) => (
+          <article class="card hover project">
+            <h3>{p.name}</h3>
+            <p class="role-desc">{p.description}</p>
+            <ul class="tags">
+              {p.tags.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+            <div class="actions">
+              {p.repo && (
+                <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                  <Icon name="github" /> Code
+                </a>
+              )}
+              {p.paper && (
+                <a href={p.paper}>
+                  <Icon name="file" /> Paper
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+  }
+  .project h3 {
+    font-size: 1.08rem;
+    margin: 0.3rem 0 0.2rem;
+  }
+  .project .tags {
+    margin-top: auto;
+    padding-top: 0.9rem;
+  }
+  .actions {
+    display: flex;
+    gap: 1.1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+</style>

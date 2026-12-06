@@ -1,15 +1,9 @@
-version: "3.8"
-
 services:
-  app:
-    container_name: app-dev
-    image: app-dev
-    stdin_open: true # docker run -i
-    tty: true        # docker run -t
-    build:
-      context: .
-      target: development
+  site:
+    build: .
+    container_name: ppereiradev-site
+    ports:
+      - "4321:4321"
     volumes:
       - ./src:/app/src
-    ports:
-      - 3000:3000
+      - ./public:/app/public

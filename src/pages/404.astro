@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Not found">
+  <div style="min-height:50vh;display:grid;place-content:center;text-align:center">
+    <span class="eyebrow">$ cd {Astro.url.pathname}</span>
+    <h1 class="page-title"><span class="gradient-text">404</span> · No such file or directory</h1>
+    <p class="lead" style="margin:0 auto 2rem">The page you are looking for doesn't exist (anymore).</p>
+    <p><a class="btn primary" href="/">Back home</a></p>
+  </div>
+</Base>

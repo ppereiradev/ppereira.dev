@@ -1,0 +1,196 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { links } from "../data/profile";
+import publications from "../data/publications.json";
+
+type Pub = (typeof publications)[number] & { id?: string; abstract?: string };
+const pubs = publications as Pub[];
+
+const groups = [
+  { key: "journal", label: "Journal articles" },
+  { key: "conference", label: "Conference papers" },
+  { key: "chapter", label: "Book chapters" },
+];
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 6)
+    .join("-");
+// highlight the site owner's name in the author list
+const authorsHtml = (a: string) =>
+  a.replace(/\b(P\. Pereira|P\. Silva)\b/g, '<strong class="me">$1</strong>');
+---
+
+<Base title="Publications" description="Scientific publications of Paulo Pereira on availability, performance and cloud/fog/edge computing.">
+  <div class="pub-head">
+    <div>
+      <span class="eyebrow">$ grep -r "Pereira, P." ~/papers</span>
+      <h1 class="page-title">Publications</h1>
+      <p class="lead">
+        {pubs.length} peer-reviewed works on dependability, performance modeling and edge, fog and cloud computing.
+      </p>
+    </div>
+    <div class="head-links">
+      <a class="btn" href={links.scholar} target="_blank" rel="noopener noreferrer"><Icon name="scholar" /> Google Scholar</a>
+      <a class="btn" href={links.lattes} target="_blank" rel="noopener noreferrer"><Icon name="lattes" /> Lattes</a>
+    </div>
+  </div>
+
+  <nav class="jump">
+    {
+      groups.map((g) => (
+        <a href={`#${g.key}`}>
+          {g.label} <span>{pubs.filter((p) => p.type === g.key).length}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    groups.map((g) => (
+      <section class="section" id={g.key}>
+        <h2 class="section-title">{g.label}</h2>
+        <ol class="pubs">
+          {pubs
+            .filter((p) => p.type === g.key)
+            .map((p) => (
+              <li class="pub" id={p.id ?? slug(p.title)}>
+                <span class="year">{p.year}</span>
+                <div>
+                  <h3>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                      {p.title}
+                    </a>
+                  </h3>
+                  <p class="authors" set:html={authorsHtml(p.authors)} />
+                  <p class="venue">{p.venue}</p>
+                  {p.abstract && (
+                    <details>
+                      <summary>Abstract</summary>
+                      <p>{p.abstract}</p>
+                    </details>
+                  )}
+                </div>
+              </li>
+            ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .pub-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .head-links {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .jump {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .jump a {
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  .jump a:hover {
+    color: var(--text);
+    border-color: var(--orange);
+  }
+  .jump span {
+    font-family: var(--mono);
+    color: var(--orange-soft);
+    margin-left: 0.3rem;
+  }
+  .pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .pub {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .pub:target {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(245, 98, 23, 0.2);
+  }
+  .year {
+    font-family: var(--mono);
+    color: var(--orange-soft);
+    font-weight: 600;
+  }
+  .pub h3 {
+    font-size: 1.02rem;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+  .pub h3 a {
+    color: var(--text);
+  }
+  .pub h3 a:hover {
+    color: var(--orange-soft);
+  }
+  .authors {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .authors :global(.me) {
+    color: var(--text);
+  }
+  .venue {
+    color: var(--blue);
+    font-size: 0.88rem;
+    font-style: italic;
+    margin: 0.15rem 0 0;
+  }
+  details {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+  summary:hover {
+    color: var(--text);
+  }
+  details p {
+    margin: 0.6rem 0 0;
+  }
+  @media (max-width: 600px) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

@@ -1,68 +1,35 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# ppereira.dev
 
-## Available Scripts
+Personal website of Paulo Pereira, PhD: [ppereira.dev](https://ppereira.dev).
 
-In the project directory, you can run:
+Static multi-page site built with [Astro](https://astro.build) (no client-side framework, zero JavaScript shipped by default) and deployed to GitHub Pages.
 
-### `npm start`
+## Content
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+All content lives in two files, so updating the site rarely means touching the pages:
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+- `src/data/profile.ts`: bio, links, experience, education, skills, certifications and projects
+- `src/data/publications.json`: publications (journal, conference, chapter)
 
-### `npm test`
+Pages are in `src/pages/` (`/`, `/about`, `/resume`, `/projects`, `/publications`, `/contact`), the shared layout in `src/layouts/Base.astro` and the styles in `src/styles/global.css`.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Running locally
 
-### `npm run build`
+Requires Node.js 22.23+ (or Docker).
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # outputs to dist/
+npm run preview
+```
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+With Docker:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+docker compose up --build   # http://localhost:4321
+```
 
-### `npm run eject`
+## Deploy
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Every push to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to the `gh-pages` branch (served by GitHub Pages with the `ppereira.dev` custom domain). Dependabot opens monthly PRs to keep dependencies up to date.

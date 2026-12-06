@@ -1,0 +1,153 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { profile, links, experience, education, skills, certifications } from "../data/profile";
+---
+
+<Base title="Resume" description="Experience, education, skills and certifications of Paulo Pereira, PhD.">
+  <div class="resume-head">
+    <div>
+      <span class="eyebrow">$ cat resume.md</span>
+      <h1 class="page-title">Resume</h1>
+      <p class="lead">{profile.summary}</p>
+    </div>
+    <div class="head-links">
+      <a class="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
+      <a class="btn" href={links.lattes} target="_blank" rel="noopener noreferrer"><Icon name="lattes" /> Lattes</a>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Experience</h2>
+    <ol class="timeline">
+      {
+        experience.map((job) => (
+          <li class="card">
+            <h3>{job.url ? <a href={job.url} target="_blank" rel="noopener noreferrer">{job.org}</a> : job.org}</h3>
+            <div class="org-meta">{job.place}</div>
+            <ul class="roles">
+              {job.roles.map((r) => (
+                <li>
+                  <div class="role-head">
+                    <span class="role-title">{r.title}</span>
+                    <span class="period">{r.period}</span>
+                  </div>
+                  {r.description && <p class="role-desc">{r.description}</p>}
+                  {r.tags && (
+                    <ul class="tags">
+                      {r.tags.map((t) => <li class="tag">{t}</li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Education</h2>
+    <ol class="timeline">
+      {
+        education.map((d) => (
+          <li class="card">
+            <div class="role-head">
+              <h3>{d.degree}</h3>
+              <span class="period">{d.period}</span>
+            </div>
+            <div class="org-meta">{d.school}</div>
+            {d.details?.map((line) => <p class="role-desc">{line}</p>)}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid grid-3">
+      {
+        skills.map((s) => (
+          <div class="card">
+            <h3 class="skill-group">{s.group}</h3>
+            <ul class="tags">
+              {s.items.map((i) => <li class="tag">{i}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Certifications</h2>
+    <ul class="certs">
+      {
+        certifications.map((c) => (
+          <li>
+            <span>{c.name}</span>
+            <span class="period">
+              {c.issuer} · {c.date}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Academic service</h2>
+    <ul class="certs">
+      <li><span>Reviewer — The Journal of Supercomputing</span><span class="period">2018 — Present</span></li>
+      <li><span>Organizer — VIII SEMITI, IT Seminar of Cariri Paraibano (IFPB Monteiro)</span><span class="period">2024</span></li>
+      <li><span>Speaker — REC'n'Play: engineering, AI and careers in the countryside</span><span class="period">2026</span></li>
+      <li><span>Undergraduate thesis committees (IFPB, UFRPE)</span><span class="period">2019 — Present</span></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .resume-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .head-links {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .timeline h3 a {
+    color: var(--text);
+  }
+  .timeline h3 a:hover {
+    color: var(--orange-soft);
+  }
+  .skill-group {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .certs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .certs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .certs li:first-child {
+    border-top: none;
+  }
+</style>

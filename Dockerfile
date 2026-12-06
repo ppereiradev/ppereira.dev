@@ -1,13 +1,8 @@
-FROM node:14-alpine AS development
-ENV NODE_ENV development
-# Add a work directory
+# Development container: docker compose up
+FROM node:24-alpine
 WORKDIR /app
-# Cache and Install dependencies
-COPY package.json .
-COPY package-lock.json .
-# Copy app files
+COPY package.json package-lock.json* ./
+RUN npm ci || npm install
 COPY . .
-# Expose port
-EXPOSE 3000
-# Start the app
-# CMD [ "npm", "install" ]
+EXPOSE 4321
+CMD ["npm", "run", "dev"]

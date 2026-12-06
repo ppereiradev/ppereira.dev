@@ -1,0 +1,113 @@
+---
+import Base from "../layouts/Base.astro";
+import { photos } from "../data/profile";
+---
+
+<Base title="About" description="Who is Paulo Pereira: background, research and interests.">
+  <span class="eyebrow">$ cat about.md</span>
+  <h1 class="page-title">So, who am I?</h1>
+  <p class="lead">Me talking about myself...</p>
+
+  <div class="about">
+    <div class="prose">
+      <p>
+        My name is Paulo Pereira. I was born in Brasília, the capital of Brazil and, in my humble opinion, the most
+        beautiful city in the world, and I've been living in the Northeast of Brazil for many years now. I'm a
+        professor at the Federal Institute of Paraíba (IFPB), campus Monteiro, where I teach software development
+        and testing, coordinate education activities and advise students in their final projects.
+      </p>
+      <p>
+        I got my bachelor's degree in Computer Science from UFRPE (Garanhuns), and in the middle of it I spent a year
+        and a half as an exchange student at the State University of New York at Oswego. Over there, a Data Analytics
+        class made me fall in love with data science and artificial intelligence. Later I went to the Center of
+        Informatics at UFPE, where I got my Master's and Ph.D. in Computer Science, as a member of the MoDCS research
+        group.
+      </p>
+      <p>
+        In my Master's, I worked on auto-scaling of virtual machines in cloud environments, using time series
+        forecasting to predict the most suitable moment to scale and reduce performance degradation. In my Ph.D., I
+        modeled the availability and performability of applications running across the <strong
+          >edge–fog–cloud continuum</strong
+        >, using analytical and hierarchical models such as Markov chains,
+        stochastic Petri nets and reliability block diagrams. I keep collaborating with the group on dependability
+        and performance evaluation research.
+      </p>
+      <p>
+        Besides academia, I'm a software engineer at heart. Today I work as a senior software engineer and technical
+        lead on backend APIs for nationwide public policy platforms in education and culture, mostly with Python and
+        FastAPI, and on Spring Boot backends for public service regulation. I like clean architecture, good tests,
+        Docker, data pipelines and the Linux terminal, and I'm all about the open-source philosophy: free access to
+        knowledge, collaboration and creativity.
+      </p>
+      <p>
+        And beyond all the computing stuff, my greatest passion in life is traveling: meeting different people,
+        cultures and places. I think traveling is one of the greatest gifts we can give to ourselves. As Anthony
+        Bourdain put it:
+      </p>
+      <blockquote>“The journey changes you; it should change you.”</blockquote>
+    </div>
+
+    <div class="gallery">
+      {photos.map((p) => <img src={p.src} alt={p.alt} loading="lazy" />)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: 2.5rem;
+    align-items: start;
+  }
+  .prose p {
+    color: #cbd5e1;
+    font-size: 1.04rem;
+  }
+  .prose strong {
+    color: var(--text);
+  }
+  blockquote {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--orange);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .gallery {
+    display: grid;
+    gap: 1rem;
+    position: sticky;
+    top: 6rem;
+  }
+  .gallery img {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+    filter: saturate(0.95);
+    transition: transform 0.3s;
+  }
+  .gallery img:nth-child(odd) {
+    transform: rotate(-1.5deg);
+  }
+  .gallery img:nth-child(even) {
+    transform: rotate(1.5deg);
+  }
+  .gallery img:hover {
+    transform: rotate(0) scale(1.02);
+  }
+  @media (max-width: 820px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .gallery {
+      position: static;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
