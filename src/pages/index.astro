@@ -1,12 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { profile, links, stats, experience } from "../data/profile";
+import { profile, links, stats, currently, educationHighlights } from "../data/profile";
 import publications from "../data/publications.json";
 
-const current = experience
-  .flatMap((job) => job.roles.filter((r) => r.period.includes("Present")).map((r) => ({ ...r, org: job.org })))
-  .slice(0, 4);
 const recent = publications.slice(0, 3);
 ---
 
@@ -51,15 +48,38 @@ const recent = publications.slice(0, 3);
     <h2 class="section-title">Currently</h2>
     <div class="grid grid-2">
       {
-        current.map((r) => (
-          <div class="card">
-            <div class="period">{r.period}</div>
+        currently.map((r, i) => (
+          <div class:list={["card", { featured: i === 0 }]}>
+            <div class="card-top">
+              <span class="period">{r.period}</span>
+              {r.badge && <span class="badge">{r.badge}</span>}
+            </div>
             <h3 class="current-title">{r.title}</h3>
             <div class="org-meta">{r.org}</div>
+            {r.description && <p class="role-desc">{r.description}</p>}
           </div>
         ))
       }
     </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Education</h2>
+    <div class="grid grid-3">
+      {
+        educationHighlights.map((d) => (
+          <div class="card edu">
+            <span class="period">{d.period}</span>
+            <h3 class="current-title">{d.degree}</h3>
+            <div class="school">{d.school}</div>
+            <p class="role-desc">{d.note}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p style="margin-top:1.25rem">
+      <a href="/resume">Full resume →</a>
+    </p>
   </section>
 
   <section class="section">
@@ -165,6 +185,44 @@ const recent = publications.slice(0, 3);
   .current-title {
     font-size: 1.05rem;
     margin: 0.35rem 0 0.25rem;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: white;
+    background: var(--gradient);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+  }
+  .featured {
+    grid-column: 1 / -1;
+    padding: 1.75rem;
+    border-color: rgba(245, 98, 23, 0.45);
+    background:
+      linear-gradient(120deg, rgba(245, 98, 23, 0.1), rgba(11, 72, 107, 0.18)),
+      var(--surface);
+  }
+  .featured .current-title {
+    font-size: 1.4rem;
+  }
+  .featured .role-desc {
+    max-width: 70ch;
+    margin-top: 0.6rem;
+  }
+  .school {
+    color: var(--blue);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .edu .role-desc {
+    margin-top: 0.5rem;
   }
   .tags.big .tag {
     font-size: 0.85rem;

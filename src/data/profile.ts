@@ -178,6 +178,60 @@ export const experience: Job[] = [
   },
 ];
 
+// Curated "Currently" cards on the home page (the first one is featured).
+export const currently: { title: string; org: string; period: string; description?: string; badge?: string }[] = [
+  {
+    title: "Senior Software Engineer — Pé-de-Meia",
+    org: "NEES / UFAL · Federal Government of Brazil",
+    period: "Mar 2025 — Present",
+    badge: "Main project",
+    description:
+      "Technical lead in the APIs of the federal financial-educational incentive program that works as savings for millions of public high school students, keeping them in school.",
+  },
+  {
+    title: "Professor & Education Coordinator",
+    org: "Instituto Federal da Paraíba (IFPB)",
+    period: "Aug 2023 — Present",
+  },
+  {
+    title: "Senior Software Engineer — CultBR",
+    org: "NEES / UFAL · Ministry of Culture",
+    period: "May 2026 — Present",
+  },
+  {
+    title: "Researcher — Gestão Presente na Escola",
+    org: "NEES / UFAL · Ministry of Education",
+    period: "Dec 2025 — Present",
+  },
+  {
+    title: "Senior Software Engineer — ARPE Regulation Platform",
+    org: "BCC Coworking",
+    period: "Apr 2026 — Present",
+  },
+];
+
+// Education highlights on the home page.
+export const educationHighlights = [
+  {
+    degree: "Ph.D. in Computer Science",
+    school: "Universidade Federal de Pernambuco (CIn/UFPE)",
+    period: "2019 — 2023",
+    note: "Availability & performability models for the edge–fog–cloud continuum",
+  },
+  {
+    degree: "M.Sc. in Computer Science",
+    school: "Universidade Federal de Pernambuco (CIn/UFPE)",
+    period: "2017 — 2019",
+    note: "Hybrid auto-scaling of VMs with time series and thresholds",
+  },
+  {
+    degree: "Exchange Program — Computer Science",
+    school: "State University of New York at Oswego (SUNY Oswego), USA",
+    period: "2014 — 2016",
+    note: "A year and a half studying Computer Science in the United States",
+  },
+];
+
 export type Degree = {
   degree: string;
   school: string;
