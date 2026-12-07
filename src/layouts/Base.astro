@@ -9,7 +9,9 @@ interface Props {
 }
 
 const { title, description = profile.summary } = Astro.props;
-const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} — ${profile.title}`;
+const pageTitle = title
+  ? `${title} · ${profile.name}, PhD`
+  : `${profile.name}, PhD · Research Professor at IFPB · Software Engineer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 
@@ -25,14 +27,39 @@ const year = new Date().getFullYear();
 
 const personLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  alternateName: profile.fullName,
-  url: "https://ppereira.dev",
-  jobTitle: "Research Professor",
-  worksFor: { "@type": "Organization", name: "Instituto Federal da Paraíba" },
-  alumniOf: "Universidade Federal de Pernambuco",
-  sameAs: [links.linkedin, links.github, links.scholar, links.lattes],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ppereira.dev/#person",
+      name: profile.name,
+      alternateName: [`${profile.name}, PhD`, profile.fullName, "ppereiradev"],
+      url: "https://ppereira.dev",
+      image: "https://ppereira.dev/img/profile.png",
+      description: profile.summary,
+      jobTitle: ["Research Professor", "Senior Software Engineer"],
+      worksFor: [
+        { "@type": "CollegeOrUniversity", name: "Instituto Federal da Paraíba (IFPB)", url: "https://www.ifpb.edu.br" },
+        { "@type": "Organization", name: "Núcleo de Excelência em Tecnologias Sociais (NEES/UFAL)", url: "https://nees.ufal.br" },
+      ],
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Universidade Federal de Pernambuco (UFPE)" },
+        { "@type": "CollegeOrUniversity", name: "Universidade Federal Rural de Pernambuco (UFRPE)" },
+        { "@type": "CollegeOrUniversity", name: "State University of New York at Oswego (SUNY Oswego)" },
+      ],
+      hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Ph.D. in Computer Science" },
+      knowsAbout: profile.interests,
+      address: { "@type": "PostalAddress", addressRegion: "PE", addressCountry: "BR" },
+      sameAs: [links.linkedin, links.github, links.scholar, links.lattes],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ppereira.dev/#website",
+      url: "https://ppereira.dev",
+      name: "Paulo Pereira, PhD",
+      inLanguage: "en",
+      publisher: { "@id": "https://ppereira.dev/#person" },
+    },
+  ],
 };
 ---
 
@@ -46,12 +73,20 @@ const personLd = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
     <meta name="theme-color" content="#0a0e14" />
-    <meta property="og:type" content="website" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={profile.name} />
+    <meta property="og:type" content={path === "/" ? "profile" : "website"} />
+    <meta property="og:site_name" content="Paulo Pereira, PhD" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL("/img/profile.png", Astro.site)} />
+    <meta property="og:image:alt" content="Paulo Pereira" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL("/img/profile.png", Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://ppereira.dev",
@@ -8,4 +9,10 @@ export default defineConfig({
   redirects: {
     "/aboutme": "/about",
   },
+  integrations: [
+    sitemap({
+      // redirect pages are noindex: keep them out of the sitemap
+      filter: (page) => !page.includes("/aboutme"),
+    }),
+  ],
 });
