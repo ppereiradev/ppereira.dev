@@ -350,6 +350,13 @@ export const professionalProjects: Project[] = [
 
 export const openSourceProjects: Project[] = [
   {
+    name: "ORBE-IF",
+    description:
+      "Class timetabling for Federal Institute campuses: drag-and-drop grid with clash blocking, PDF/XLSX export and automatic generation with OR-Tools CP-SAT. Born at IFPB Monteiro.",
+    tags: ["Next.js", "FastAPI", "OR-Tools"],
+    repo: "https://github.com/ppereiradev/orbe-if",
+  },
+  {
     name: "Hybrid Auto-scaling",
     description:
       "Horizontal auto-scaling of VMs combining thresholds with Drift, SES, Holt, Holt-Winters and ARIMA forecasts. Published at IEEE SMC 2019.",
